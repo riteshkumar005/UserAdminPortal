@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<persistence xmlns="http://xmlns.jcp.org/xml/ns/persistence"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="
+             http://xmlns.jcp.org/xml/ns/persistence
+             http://xmlns.jcp.org/xml/ns/persistence/persistence_2_2.xsd"
+	version="2.2">
+
+
+	<persistence-unit name="portalPU"
+		transaction-type="RESOURCE_LOCAL">
+
+
+		<provider>
+            org.hibernate.jpa.HibernatePersistenceProvider
+        </provider>
+
+
+
+		<!-- Entity Classes -->
+
+		<class>
+            com.portal.entity.User
+        </class>
+
+
+
+
+		<properties>
+
+
+			<!-- SQL Server JDBC Driver -->
+			<property name="javax.persistence.jdbc.driver"
+				value="com.microsoft.sqlserver.jdbc.SQLServerDriver" /> <!-- SQL Server Connection -->
+			<property name="javax.persistence.jdbc.url"
+				value="jdbc:sqlserver://192.168.52.71:1433;databaseName=Trainee_DB;integratedSecurity=true;encrypt=false" /> <!-- Windows Authentication --> <!-- DO NOT add username/password here --> <!-- Hibernate SQL Server Dialect -->
+			<property name="hibernate.dialect"
+				value="org.hibernate.dialect.SQLServerDialect" /> <!-- Automatically create/update database tables -->
+			<property name="hibernate.hbm2ddl.auto" value="update" /> <!-- Show SQL queries in console -->
+			<property name="hibernate.show_sql" value="true" /> <!-- Format SQL queries -->
+			<property name="hibernate.format_sql" value="true" />
+
+
+		</properties>
+
+
+	</persistence-unit>
+
+
+</persistence>
